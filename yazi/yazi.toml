@@ -1,10 +1,25 @@
+# orphan: basically isolate running app from yazi. So, if u quit yazi, the app remains running.
+# block: turn yazi into running bash whenever you open app.
+
 [opener]
 pdf_opener = [
     # thanks: https://www.reddit.com/r/linux4noobs/comments/1dbqdnl/comment/lvhjobz/
-    { run = 'zathura "$@"', desc = "zathura", block = true, for = "unix" }
+    { run = 'swallow zathura "$@"', desc = "swallow zathura", orphan = true, block = true, for = "unix" },
+    { run = 'zathura "$@"', desc = "zathura", orphan = true, for = "unix" },
+    { run = 'extractnstitch "$@"', desc = "extractnstitch", orphan = true, for = "unix" },
+    { run = 'opener "$@"', desc = "opener", block = true},
+]
+image = [
+    { run = 'qimgv "$@"', desc = "qimgv", orphan = true, for = "unix" },
+    { run = 'opener "$@"', desc = "opener", block = true},
+]
+markdown = [
+    { run = 'org.gnome.gitlab.somas.Apostrophe "$@"', desc = "Apostrophe", orphan = true, for = "unix" },
 ]
 
 [open]
 prepend_rules = [
-    { mime = "application/pdf", use = ["pdf_opener", "reveal"] }
+    { mime = "application/pdf", use = ["pdf_opener", "reveal"] },
+    { mime = "image/*", use = ["image", "reveal"] },
+    { url = "*.md", use = ["markdown", "edit", "reveal"] },
 ]
