@@ -4,17 +4,17 @@
 [opener]
 pdf_opener = [
     # thanks: https://www.reddit.com/r/linux4noobs/comments/1dbqdnl/comment/lvhjobz/
-    { run = 'swallow zathura "$@"', desc = "swallow zathura", orphan = true, block = true, for = "unix" },
-    { run = 'zathura "$@"', desc = "zathura", orphan = true, for = "unix" },
-    { run = 'extractnstitch "$@"', desc = "extractnstitch", orphan = true, for = "unix" },
-    { run = 'opener "$@"', desc = "opener", block = true},
+    { run = "swallow zathura %s", desc = "swallow zathura", orphan = true, block = true, for = "unix" },
+    { run = "zathura %s", desc = "zathura", orphan = true, for = "unix" },
+    { run = "extractnstitch %s", desc = "extractnstitch", orphan = true, for = "unix" },
+    { run = "opener %s", desc = "opener", block = true},
 ]
 image = [
-    { run = 'qimgv "$@"', desc = "qimgv", orphan = true, for = "unix" },
-    { run = 'opener "$@"', desc = "opener", block = true},
+    { run = "qimgv %s", desc = "qimgv", orphan = true, for = "unix" },
+    { run = "opener %s", desc = "opener", block = true},
 ]
 markdown = [
-    { run = 'org.gnome.gitlab.somas.Apostrophe "$@"', desc = "Apostrophe", orphan = true, for = "unix" },
+    { run = "org.gnome.gitlab.somas.Apostrophe %s", desc = "Apostrophe", orphan = true, for = "unix" },
 ]
 
 [open]
